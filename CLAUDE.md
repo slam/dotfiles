@@ -12,6 +12,7 @@ This is a dotfiles repository managed by **chezmoi** (migrated November 2024). I
 2. **ALWAYS check platform compatibility** - When adding new configs, ensure they're added to `.chezmoiignore` for incompatible platforms
 3. **Use chezmoi commands** - Always use `chezmoi add`, `chezmoi edit`, etc. instead of directly manipulating files
 4. **Platform testing** - Consider both macOS and Omarchy when making changes
+5. **After Omarchy updates** - Audit only chezmoi-managed overlaps with Omarchy defaults; see `docs/omarchy-update-audit.md`
 
 ## Essential Commands
 
@@ -52,6 +53,8 @@ uv tool upgrade --all
 # Reload: hyprctl reload
 # MOD5 key: Caps Lock (tap=Esc, hold=MOD5) via interception-tools + XKB
 ```
+
+After `omarchy update`, run the focused override audit in `docs/omarchy-update-audit.md` before applying stale chezmoi sources over migrated Omarchy configs.
 
 ##### MOD5 Modifier Key Technical Details
 The MOD5 modifier on Omarchy works through an event processing chain:
