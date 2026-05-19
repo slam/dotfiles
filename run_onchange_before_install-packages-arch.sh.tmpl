@@ -12,6 +12,18 @@ sudo pacman -S --needed --noconfirm \
   2>/dev/null || true
 {{- end }}
 
+# Install Omarchy-only pacman packages
+{{- if .packages.omarchy.pacman }}
+if command -v omarchy &> /dev/null || [[ -x "$HOME/.local/share/omarchy/bin/omarchy" ]]; then
+  echo "Installing Omarchy pacman packages..."
+  sudo pacman -S --needed --noconfirm \
+{{- range .packages.omarchy.pacman }}
+    {{ . }} \
+{{- end }}
+    2>/dev/null || true
+fi
+{{- end }}
+
 # Install AUR packages (requires yay or paru)
 {{- if .packages.arch.aur }}
 if command -v yay &> /dev/null; then

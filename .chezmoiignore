@@ -39,4 +39,13 @@ install-packages-arch.sh
 # Linux key remapping
 .config/keyd
 {{- end}}
+
+# Ignore Omarchy-specific files on non-Omarchy systems.
+# Note: this is intentionally reversed because .chezmoiignore lists targets to skip.
+{{ $isOmarchy := or (lookPath "omarchy") (stat (joinPath .chezmoi.homeDir ".local/share/omarchy/bin/omarchy")) -}}
+{{ if not $isOmarchy -}}
+.config/darkman
+.config/omarchy
+.local/share/darkman
+{{- end}}
 key.txt.age

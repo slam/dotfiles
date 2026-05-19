@@ -20,8 +20,10 @@ chezmoi init --apply slam/dotfiles
 
 This will:
 - Install packages via pacman and AUR (yay)
+- Install Omarchy-only packages such as darkman when Omarchy is present
 - Configure MOD5 modifier key (Caps Lock = Escape/MOD5)
 - Set up Hyprland with custom keybindings
+- Set up darkman to switch Omarchy themes between Catppuccin Latte at sunrise and Catppuccin at sunset
 
 ### MOD5 Modifier Key Technical Details
 

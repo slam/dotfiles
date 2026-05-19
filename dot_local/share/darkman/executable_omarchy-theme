@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LIGHT_THEME="Catppuccin Latte"
+DARK_THEME="Catppuccin"
+
+mode="${1:-}"
+case "$mode" in
+  light)
+    target_theme="$LIGHT_THEME"
+    ;;
+  dark)
+    target_theme="$DARK_THEME"
+    ;;
+  *)
+    echo "Usage: $0 <light|dark>" >&2
+    exit 64
+    ;;
+esac
+
+slugify_theme() {
+  sed -E 's/<[^>]+>//g' <<<"$1" | tr '[:upper:]' '[:lower:]' | tr ' ' '-'
+}
+
+target_slug="$(slugify_theme "$target_theme")"
+current_theme="$(tr -d '[:space:]' <"$HOME/.config/omarchy/current/theme.name" 2>/dev/null || true)"
+
+if [[ "$current_theme" == "$target_slug" ]]; then
+  echo "Omarchy theme already set to $target_theme ($mode)."
+  exit 0
+fi
+
+export OMARCHY_PATH="${OMARCHY_PATH:-$HOME/.local/share/omarchy}"
+export PATH="$OMARCHY_PATH/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:$PATH"
+
+echo "Switching Omarchy theme to $target_theme ($mode)."
+omarchy theme set "$target_theme"

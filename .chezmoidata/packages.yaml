@@ -10,6 +10,9 @@ packages:
       - "interception-dual-function-keys"
       - "uv"
       - "vscodium-electron-bin"
+  omarchy:
+    pacman:
+      - "darkman"
   darwin:
     taps:
       - "FelixKratz/formulae"

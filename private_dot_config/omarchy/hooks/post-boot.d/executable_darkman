@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Start/restart darkman after Omarchy has imported the live Hyprland/Wayland
+# environment into the user systemd manager. This keeps Omarchy theme reloads
+# working when darkman runs the sunrise/sunset hook.
+if ! command -v darkman >/dev/null 2>&1; then
+  exit 0
+fi
+
+systemctl --user daemon-reload
+systemctl --user restart darkman.service

@@ -1,0 +1,7 @@
+# Darkman sunrise/sunset location for San Francisco, CA.
+# Darkman switches to light mode at sunrise and dark mode at sunset.
+lat: 37.7749
+lng: -122.4194
+usegeoclue: false
+dbusserver: true
+portal: true
