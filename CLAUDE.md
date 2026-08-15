@@ -49,7 +49,7 @@ uv tool upgrade --all
 
 #### Omarchy (Hyprland)
 ```bash
-# Config: .config/hypr/*.conf
+# Personal overrides: .config/hypr/{bindings,input}.lua
 # Reload: hyprctl reload
 # MOD5 key: Caps Lock (tap=Esc, hold=MOD5) via interception-tools + XKB
 ```
@@ -66,11 +66,10 @@ The MOD5 modifier on Omarchy works through an event processing chain:
 
 2. **keyd** (`/etc/keyd/default.conf`):
    - Processes the virtual keyboard created by interception-tools
-   - Handles Alt+bracket remappings (no Caps Lock processing)
+   - Handles global Alt+Shift+bracket tab switching (no Caps Lock processing)
    - Alt+Shift+bracket → Ctrl+PageUp/Down (tab switching globally)
-   - Alt+bracket → Alt+Left/Right (browser navigation via keyd-application-mapper)
 
-3. **XKB Configuration** (`.config/hypr/input.conf`):
+3. **XKB Configuration** (`.config/hypr/input.lua`):
    - `kb_options = lv3:caps_switch` maps Caps Lock to ISO_Level3_Shift
    - ISO_Level3_Shift conventionally maps to MOD5 in XKB
    - Result: Holding Caps Lock = MOD5 for Hyprland bindings
@@ -98,10 +97,9 @@ Note: While called "hyper" colloquially for its similar purpose to the historica
 - `.config/karabiner/` - Caps Lock to Hyper key mapping
 
 #### Omarchy
-- `.config/hypr/` - Hyprland window manager configuration
-- `.config/waybar/` - Status bar configuration
+- `.config/hypr/{bindings,input}.lua` - Minimal Hyprland overrides loaded after Omarchy defaults
+- `.config/omarchy/` - Omarchy Shell configuration, hooks, plugins, and theme overlays
 - `.config/ghostty/` - Terminal emulator configuration
-- `.config/keyd/` - Application-specific key remappings
 - `/etc/keyd/` - Global key remappings (managed by install script)
 
 #### Both Platforms

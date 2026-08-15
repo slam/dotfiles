@@ -89,7 +89,7 @@ EOF
   fi
 fi
 
-# Configure keyd for Alt+bracket remappings
+# Configure keyd for global Alt+Shift+bracket tab switching
 if command -v keyd &> /dev/null; then
   echo "Setting up keyd..."
   
@@ -108,8 +108,6 @@ if command -v keyd &> /dev/null; then
 [ = C-pageup
 ] = C-pagedown
 
-# Note: Alt+bracket (without Shift) for browser back/forward is handled 
-# per-application via keyd-application-mapper (see ~/.config/keyd/app.conf)
 EOF
   
   echo "Updated keyd config"
@@ -138,12 +136,6 @@ EOF
     # Reload keyd config
     sudo keyd reload
     echo "keyd config reloaded"
-  fi
-  
-  # Add user to keyd group for keyd-application-mapper
-  if ! groups | grep -q keyd; then
-    sudo usermod -aG keyd $USER
-    echo "Added $USER to keyd group (re-login required for group change to take effect)"
   fi
 fi
 

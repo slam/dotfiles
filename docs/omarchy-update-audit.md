@@ -1,105 +1,95 @@
 # Omarchy update audit
 
-Use this checklist after `omarchy update` when Omarchy may have refreshed or migrated files that are also managed by chezmoi.
+Use this checklist after `omarchy update` when packaged Quattro defaults or
+configuration APIs may have changed.
 
 ## Goal
 
-Keep Omarchy-owned files close to the current Omarchy defaults, and keep only deliberate personal overrides in chezmoi. Avoid letting stale chezmoi sources roll back Omarchy migrations on the next `chezmoi apply`.
+Let Omarchy own its packaged defaults and stock user entrypoints. Keep only
+deliberate personal Lua overrides, hooks, plugins, themes, and templates in
+chezmoi. Never copy stale pre-update defaults back over a migrated config.
 
-## Audit only managed overlaps
+## Audit managed overlaps
 
-Do not diff every Omarchy config. Focus on files that are both:
-
-1. managed by chezmoi under `~/.config`, and
-2. present in Omarchy defaults under `~/.local/share/omarchy/config`.
-
-List those overlaps on Omarchy:
+Quattro's canonical fresh-install files live under `/usr/share/omarchy/config`.
+List managed files that also have a packaged counterpart:
 
 ```bash
-for target in $(chezmoi managed --path-style absolute | grep "^$HOME/.config/"); do
+for target in $(chezmoi managed --path-style absolute | rg "^$HOME/.config/"); do
   [ -f "$target" ] || continue
   rel=${target#"$HOME/.config/"}
-  default="$HOME/.local/share/omarchy/config/$rel"
+  default="/usr/share/omarchy/config/$rel"
   [ -f "$default" ] && echo "$rel"
 done | sort
 ```
 
-For each overlap, review one file at a time:
+Review one file at a time:
 
 ```bash
-rel=hypr/input.conf
+rel=hypr/input.lua
 live="$HOME/.config/$rel"
-default="$HOME/.local/share/omarchy/config/$rel"
+default="/usr/share/omarchy/config/$rel"
 source="$(chezmoi source-path "$live")"
-
-cmp -s "$live" "$default" && echo "live matches Omarchy default"
-cmp -s "$source" "$live" && echo "chezmoi source matches live"
 
 diff -u --label "omarchy/default/$rel" --label "live/$rel" "$default" "$live" || true
 diff -u --label "live/$rel" --label "chezmoi/source/$rel" "$live" "$source" || true
 ```
 
-For templates, `chezmoi source-path` may return a `.tmpl` file. Compare the rendered live file against the Omarchy default first, then inspect the template manually.
+For templates, compare the rendered live file with the packaged default, then
+inspect the template manually.
 
-## Decision rules
-
-For each file, choose exactly one owner pattern:
+## Ownership patterns
 
 1. **Omarchy owns it**
-   - Use when there is no active personal override.
-   - If currently managed, run:
-     ```bash
-     chezmoi forget --force ~/.config/<rel>
-     ```
-   - Leave the live file in place; future Omarchy updates can modify it.
+   - Use this for stock entrypoints and files without active personal changes.
+   - If currently managed, run `chezmoi forget --force ~/.config/<rel>`.
 
-2. **Chezmoi owns a minimal overlay**
-   - Use when only a few personal settings are needed.
-   - Start from the current Omarchy default in the chezmoi source, reapply only the personal changes, then:
-     ```bash
-     chezmoi apply --force ~/.config/<rel>
-     ```
-   - Validate the owning component after applying.
+2. **Chezmoi owns a minimal user override**
+   - Preferred for Quattro Hyprland files such as `bindings.lua` and `input.lua`.
+   - Keep only personal calls to `hl.*` and `o.*`; do not copy packaged defaults.
 
-3. **Chezmoi owns the whole file**
-   - Use only when the file is intentionally custom and cannot be a small overlay.
-   - Pull any useful live Omarchy migration into chezmoi with:
-     ```bash
-     chezmoi add ~/.config/<rel>
-     ```
-   - Record why whole-file ownership is necessary.
+3. **Chezmoi owns a user extension**
+   - Hooks: `~/.config/omarchy/hooks/<event>.d/`
+   - Shell plugins: `~/.config/omarchy/plugins/<id>/`
+   - Theme overlays: `~/.config/omarchy/themes/<slug>/`
+   - Cross-theme templates: `~/.config/omarchy/themed/*.tpl`
+
+4. **Chezmoi owns a whole canonical file**
+   - Use sparingly. `shell.json` has no deep merge, so managing it means owning
+     the complete current file and reviewing it after shell schema changes.
 
 ## Current ownership decisions
 
-As of the May 2026 audit:
+As of the August 2026 Quattro migration:
 
-- `hypr/autostart.conf` — chezmoi owns a small override for `keyd-application-mapper` autostart.
-- `hypr/bindings.conf` — chezmoi owns current Omarchy default plus `source = ~/.config/hypr/bindings-custom.conf`.
-- `hypr/bindings-custom.conf` — personal file, not an Omarchy default.
-- `hypr/input.conf` — chezmoi owns current Omarchy default plus MOD5/Caps, natural scroll, drag lock, and Chrome/Chromium touchpad scroll override.
-- `waybar/config.jsonc` — chezmoi owns current Omarchy default plus persistent workspaces 1–10.
-- `ghostty/config` — Omarchy owns it; unmanaged in chezmoi.
-- `hypr/monitors.conf` — Omarchy owns it; unmanaged in chezmoi while the default laptop display scale is sufficient.
+- `hypr/bindings.lua` — chezmoi owns only the personal MOD5 bindings.
+- `hypr/input.lua` — chezmoi owns MOD5/Caps, natural scrolling, three-finger
+  drag, timed drag lock, and the Chromium touchpad scroll override.
+- `omarchy/hooks/post-boot.d/darkman` — chezmoi restarts Darkman after the
+  desktop environment has been imported into the user systemd manager.
+- `darkman/config.yaml` and `~/.local/share/darkman/omarchy-theme` — chezmoi
+  owns sunrise/sunset theme selection.
+- `omarchy/shell.json` and the stock workspace widget — Omarchy owns them; the
+  standard five persistent workspaces are sufficient.
+- `hypr/autostart.lua`, `hypr/monitors.lua`, and terminal configs — Omarchy owns
+  them unless a future personal override is required.
+- Legacy Hyprland `.conf`, Waybar, and keyd application-mapper files are not
+  managed.
 
 ## Validation
 
-After Hyprland config changes:
+After Hyprland Lua changes:
 
 ```bash
 hyprctl reload
 hyprctl configerrors
 ```
 
-After Waybar config changes:
+Shell JSON and user plugin changes hot-reload; if necessary run:
 
 ```bash
-omarchy restart waybar
+omarchy restart shell
 ```
 
-For any reset or risky edit, make a timestamped backup of the live file first:
-
-```bash
-cp ~/.config/<rel> ~/.config/<rel>.bak.$(date +%s)
-```
-
-Do not run broad resets such as `omarchy refresh hyprland` without explicit confirmation; prefer one-file audits and targeted changes.
+For risky live edits, make a timestamped backup first. Do not run broad resets
+such as `omarchy refresh hyprland` without explicit confirmation.

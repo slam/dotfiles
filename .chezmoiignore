@@ -25,7 +25,8 @@ Library
 {{- end}}
 
 # Ignore Arch-specific files on non-Arch systems
-{{ if or (ne .chezmoi.os "linux") (ne .chezmoi.osRelease.id "arch") -}}
+{{ $isArch := or (eq .chezmoi.osRelease.id "arch") (contains "arch" .chezmoi.osRelease.idLike) -}}
+{{ if or (ne .chezmoi.os "linux") (not $isArch) -}}
 install-packages-arch.sh
 
 # VS Code configuration (Linux only)

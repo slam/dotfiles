@@ -4,7 +4,7 @@ My dotfiles managed with [chezmoi](https://www.chezmoi.io/) (migrated November 2
 
 Supports:
 - **macOS** - Window management with AeroSpace, development tools
-- **Omarchy** - Hyprland, Waybar, MOD5 modifier key via interception-tools
+- **Omarchy Quattro** - Hyprland Lua overrides, Omarchy Shell, and a MOD5 modifier key via interception-tools
 
 ## Setting up Omarchy
 
@@ -41,18 +41,18 @@ Physical Keyboard → interception-tools → Virtual Keyboard → keyd → Final
 
 2. **keyd** (processes virtual keyboard):
    - Receives events from interception-tools' virtual keyboard
-   - Handles Alt+bracket remappings for tab switching and browser navigation
+   - Handles global Alt+Shift+bracket remappings for tab switching
    - Creates its own virtual keyboard for final output
 
 3. **XKB Configuration** (Hyprland):
-   - `kb_options = lv3:caps_switch` in `.config/hypr/input.conf`
+   - `kb_options = lv3:caps_switch` in `.config/hypr/input.lua`
    - Maps Caps Lock to ISO_Level3_Shift (see `/usr/share/X11/xkb/symbols/level3`)
    - ISO_Level3_Shift conventionally maps to MOD5 in XKB
 
 Benefits:
 - No conflicts between tools (each processes a different device in the chain)
 - Reliable dual-function Caps Lock via interception-tools
-- Clean Alt+bracket remappings via keyd
+- Global Alt+Shift+bracket tab switching via keyd
 - MOD5 modifier for window management that doesn't conflict with application shortcuts
 
 ### 1Password Setup with 2FA

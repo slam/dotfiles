@@ -23,14 +23,14 @@ slugify_theme() {
 }
 
 target_slug="$(slugify_theme "$target_theme")"
-current_theme="$(tr -d '[:space:]' <"$HOME/.config/omarchy/current/theme.name" 2>/dev/null || true)"
+current_theme="$(tr -d '[:space:]' <"$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null || true)"
 
 if [[ "$current_theme" == "$target_slug" ]]; then
   echo "Omarchy theme already set to $target_theme ($mode)."
   exit 0
 fi
 
-export OMARCHY_PATH="${OMARCHY_PATH:-$HOME/.local/share/omarchy}"
+export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
 export PATH="$OMARCHY_PATH/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:$PATH"
 
 echo "Switching Omarchy theme to $target_theme ($mode)."
