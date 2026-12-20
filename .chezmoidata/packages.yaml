@@ -18,11 +18,13 @@ packages:
       - "FelixKratz/formulae"
     brews:
       - "felixkratz/formulae/borders"
-      - "fish"
       - "fzf"
       - "skhd"
+      - "starship"
       - "uv"
       - "zoxide"
+      - "zsh-autosuggestions"
+      - "zsh-syntax-highlighting"
     casks:
       - "1password"
       - "1password-cli"

@@ -1,0 +1,3 @@
+# Read by every zsh, including non-interactive ones that agents start.
+# Don't set PATH here: macOS's /etc/zprofile reorders it for login shells.
+[[ -f "$HOME/.zsh_secrets" ]] && source "$HOME/.zsh_secrets"

@@ -1,0 +1,8 @@
+# PATH lives here because macOS's /etc/zprofile overrides PATH set in .zshenv.
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+export PNPM_HOME="$HOME/Library/pnpm"
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$HOME/bin:$HOME/.local/bin:$PNPM_HOME:$BUN_INSTALL/bin:$PATH"
+
+export EDITOR=nvim

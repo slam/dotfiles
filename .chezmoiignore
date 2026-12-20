@@ -3,9 +3,6 @@ CLAUDE.md
 AGENTS.md
 docs
 
-# Ignore all the old dotfile setup.
-zsh
-
 # Ignore Mac-specific files on non-macOS systems
 {{ if ne .chezmoi.os "darwin" -}}
 # Package installation
@@ -23,7 +20,12 @@ install-packages-darwin.sh
 Library
 
 .config/nvim
-.config/fish
+
+# zsh (Omarchy keeps its own bash setup)
+.zshenv
+.zprofile
+.zshrc
+.zsh_secrets
 {{- end}}
 
 # Ignore Arch-specific files on non-Arch systems

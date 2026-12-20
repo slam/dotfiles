@@ -104,7 +104,7 @@ Note: While called "hyper" colloquially for its similar purpose to the historica
 
 #### Both Platforms
 - `dot_gitconfig.tmpl` - Git with OS-specific editor and SSH signing
-- `private_dot_config/private_fish/config.fish.tmpl` - Fish shell with vi bindings
+- `dot_zshrc`, `dot_zprofile`, `dot_zshenv` - Plain zsh (macOS only) with vi bindings and starship; secrets in `encrypted_private_dot_zsh_secrets.age`
 
 ### Window Management Architecture
 

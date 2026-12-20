@@ -1,0 +1,25 @@
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt share_history hist_ignore_all_dups hist_ignore_space
+
+# Vi keys, with Esc switching modes immediately.
+bindkey -v
+KEYTIMEOUT=1
+
+autoload -Uz compinit && compinit
+
+brew_share="/opt/homebrew/share"
+[[ -f "$brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
+  source "$brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+command -v fzf >/dev/null && source <(fzf --zsh)
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+alias vi=nvim
+
+# Must be sourced last.
+[[ -f "$brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
+  source "$brew_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+unset brew_share
