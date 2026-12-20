@@ -30,6 +30,14 @@
   path = ~/.gitconfig.local
 [rerere]
 	enabled = true
+{{- if eq .chezmoi.os "darwin" }}
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+{{- end }}
 [gpg]
 	format = ssh
 [gpg "ssh"]

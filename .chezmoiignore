@@ -1,5 +1,7 @@
 README.md
 CLAUDE.md
+AGENTS.md
+docs
 
 # Ignore all the old dotfile setup.
 zsh
@@ -25,8 +27,11 @@ Library
 {{- end}}
 
 # Ignore Arch-specific files on non-Arch systems
-{{ $isArch := or (eq .chezmoi.osRelease.id "arch") (contains "arch" .chezmoi.osRelease.idLike) -}}
-{{ if or (ne .chezmoi.os "linux") (not $isArch) -}}
+{{ $isArch := false -}}
+{{ if eq .chezmoi.os "linux" -}}
+{{   $isArch = or (eq .chezmoi.osRelease.id "arch") (contains "arch" (index .chezmoi.osRelease "idLike" | default "")) -}}
+{{ end -}}
+{{ if not $isArch -}}
 install-packages-arch.sh
 
 # VS Code configuration (Linux only)

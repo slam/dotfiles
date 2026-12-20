@@ -1,2 +1,3 @@
-theme = dark:Builtin Solarized Dark,light:Builtin Solarized Light
+theme = light:iTerm2 Solarized Light,dark:iTerm2 Solarized Dark
+window-theme = system
 keybind = shift+enter=text:\n
