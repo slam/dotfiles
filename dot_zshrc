@@ -10,6 +10,9 @@ KEYTIMEOUT=1
 autoload -Uz compinit && compinit
 
 brew_share="/opt/homebrew/share"
+# The gcloud-cli cask's completion lacks #compdef, so compinit won't autoload it.
+[[ -f "$brew_share/google-cloud-sdk/completion.zsh.inc" ]] &&
+  source "$brew_share/google-cloud-sdk/completion.zsh.inc"
 [[ -f "$brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
   source "$brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 

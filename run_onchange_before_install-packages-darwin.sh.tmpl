@@ -1,6 +1,9 @@
 {{ if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
 
+# Homebrew refuses to load formulae from third-party taps until they are trusted.
+brew trust --tap {{ range .packages.darwin.taps }}{{ . | quote }} {{ end }}
+
 brew bundle --file=/dev/stdin <<EOF
 {{ range .packages.darwin.taps -}}
 tap {{ . | quote }}

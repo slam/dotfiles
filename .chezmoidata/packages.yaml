@@ -16,6 +16,7 @@ packages:
   darwin:
     taps:
       - "FelixKratz/formulae"
+      - "asmvik/formulae"
     brews:
       - "felixkratz/formulae/borders"
       - "fzf"
@@ -30,6 +31,7 @@ packages:
       - "1password-cli"
       - "aerospace"
       - "arc"
+      - "gcloud-cli"
       - "ghostty"
       - "karabiner-elements"
       - "visual-studio-code"
